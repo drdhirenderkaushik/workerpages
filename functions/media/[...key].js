@@ -1,0 +1,2 @@
+
+export async function onRequestGet({params,env}){if(!env.MEDIA)return new Response('Media bucket not configured',{status:503});const key=Array.isArray(params.key)?params.key.join('/'):params.key;const obj=await env.MEDIA.get(key);if(!obj)return new Response('Not found',{status:404});const h=new Headers();obj.writeHttpMetadata(h);h.set('etag',obj.httpEtag);h.set('Cache-Control','public, max-age=31536000, immutable');return new Response(obj.body,{headers:h})}

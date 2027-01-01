@@ -1,0 +1,15 @@
+# Cloudflare Pages deployment notes
+
+This project is configured for **Cloudflare Pages**.
+
+- Build output directory: `public` (also set in `wrangler.toml`).
+- Build command: leave blank (the site is static HTML/CSS/JS).
+- The Pages Functions are in the root `functions/` directory.
+- The media catch-all route is `functions/media/[[key]].js`.
+- D1 binding: `DB` -> `dhirender-kaushik-content`.
+
+Important:
+- Deploy this repository as a **Pages** project using Git integration or `wrangler pages deploy`.
+- Do not deploy it using `wrangler deploy` as a Workers project.
+- The `worker.js` file is retained from the original archive, but is not the Pages Functions entry point.
+- The media function expects an `env.MEDIA` bucket binding. This archive is the no-R2 version, so media object requests will return the function's configured 503 response until an appropriate bucket binding/storage implementation is added.

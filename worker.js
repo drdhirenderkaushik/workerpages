@@ -5,7 +5,7 @@ import * as posts from './functions/api/posts.js';
 import * as post from './functions/api/posts/[id].js';
 import * as upload from './functions/api/upload.js';
 import * as content from './functions/api/content.js';
-import * as media from './functions/media/[...key].js';
+import * as media from './functions/media/[[key]].js';
 import * as sitemap from './functions/sitemap.xml.js';
 const routes={'/api/auth/login':login,'/api/auth/logout':logout,'/api/auth/me':me,'/api/posts':posts,'/api/upload':upload,'/api/content':content,'/sitemap.xml':sitemap};
 export default{async fetch(request,env){

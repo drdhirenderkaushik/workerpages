@@ -1,0 +1,4 @@
+import {json,session} from './_utils.js';
+const make=env=>env.DB.prepare('CREATE TABLE IF NOT EXISTS site_content (id INTEGER PRIMARY KEY, data TEXT NOT NULL)').run();
+export async function onRequestGet({env}){await make(env);const r=await env.DB.prepare('SELECT data FROM site_content WHERE id=1').first();return json(r?JSON.parse(r.data):{})}
+export async function onRequestPut({request,env}){if(!await session(request,env))return json({error:'Unauthorised'},401);let d;try{d=await request.json()}catch{return json({error:'Invalid data'},400)}const s=JSON.stringify(d);if(!d||typeof d!=='object'||s.length>200000)return json({error:'Content is invalid or too large.'},400);await make(env);await env.DB.prepare('INSERT OR REPLACE INTO site_content (id,data) VALUES (1,?)').bind(s).run();return json({ok:true})}

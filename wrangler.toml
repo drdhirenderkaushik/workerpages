@@ -1,12 +1,13 @@
 name = "dhirender-kaushik-orm"
+main = "worker.js"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "."
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "dhirender-kaushik-content"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "1b1606eb-7956-4783-9ac8-ea8f18b2dcfa"
 
-[[r2_buckets]]
-binding = "MEDIA"
-bucket_name = "dhirender-kaushik-media"
